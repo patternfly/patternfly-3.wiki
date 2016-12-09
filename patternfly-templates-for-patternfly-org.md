@@ -83,3 +83,19 @@ The same thing happens with other components that depend on the id to work, such
 * Date-picker
 * Field Level Help
 * Time Picker
+
+### 2.2 Javascript example
+Originally, the component toolbar.html had a [<script>](https://github.com/patternfly/patternfly/blob/master/tests/pages/_includes/widgets/layouts/toolbar.html) code in it to show / hide the find dialog.
+
+![Toolbar](https://snag.gy/oJrH21.jpg)
+
+This was working fine in the patternfly [test page](https://rawgit.com/patternfly/patternfly/master-dist/dist/tests/toolbar.html), but when I included it in the [Toolbar page in patternfly.org](https://www.patternfly.org/pattern-library/forms-and-controls/toolbar/#_), the find dialog was no longer opening.
+
+Since the include toolbar.html was imported twice in the page, the javascript was also being imported twice, and this was the problem. The adopted solution was to remove the javascript from the include and add it to the test page in patternfly, and to the page itself in patternfly-org. Another possibility would be to use ids in the javascript and keep it in the template.
+
+![Code snippet](https://snag.gy/AVbRto.jpg)  
+Toolbar.html page in patternfly. [View code in GitHub](https://github.com/patternfly/patternfly/blob/master/tests/pages/toolbar.html)
+
+### How to test
+
+A very simple way to test if your code will work on patternfly-org is to call the same include more than one time in the page. If it works, it will probably work on patternfly-org. If not, you probably need to adjust some id or javascript issue.
