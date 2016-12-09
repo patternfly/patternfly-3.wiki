@@ -53,3 +53,33 @@ The same templates are consumed in the patternfly [Alerts test page](https://raw
 [View code in GitHub](https://github.com/patternfly/patternfly/blob/master/tests/pages/alerts.html)
 
 Note that some elements that are exclusively presented in this test page are coded in the page itself. Unless they are use somewhere else, they don't need to be written in a separate file as a template and called via include.
+
+## 2. Adjust the id / javascript to support multiple use in one page
+
+The javascript of our examples should be authored in a sufficiently robust manner that they won’t fail in the presence of un-anticipated HTML markup, nor conflict with other scripts.  These conflicts can occur with site code/markup, from other examples, or even from multiple inclusions of the example itself.
+
+In practice this means that selectors you need to write the code in a way that the include works when added at least twice in the same page. Special attention needs to be taken with ids and javascript, since the repetition of an id or a javascript can make the component malfunction.  Similarly jQuery selectors need to be sufficiently specific to be isolated to the example at hand (eg. not selecting all checkboxes on a page, but rather those from a particular container).
+
+### 2.1 id example
+
+In the [Utilization Trend Card page](https://www.patternfly.org/pattern-library/cards/utilization-trend-card/#/api), the donut and sparkline charts are included more than once in the page. Note that the three tabs (Overview, Design and Code) are the same page. These components depends on an exclusive id to work. If ids are repeated, they don't render in the page.
+
+![Utilization Trend Card page](https://snag.gy/tgVLhu.jpg)
+
+To solve this problem, the components used in the page need to have the ids declared as parameters in patternfly:
+
+![Code snippet](https://snag.gy/kA8lrb.jpg)  
+[View code in GitHub](https://github.com/patternfly/patternfly/blob/master/tests/pages/_includes/widgets/cards/utilization-trend-single-metric.html#L13-L14)
+
+This way, it is possible to declare a different id each time the template is included in the page in patternfly-org, which guarantee that they will render.
+
+![Code snippet](https://snag.gy/bOp50I.jpg)
+![Code snippet](https://snag.gy/ZowNTv.jpg)  
+[View code in GitHub](https://github.com/patternfly/patternfly-org/blob/master/source/pattern-library/cards/utilization-trend-card/index.md)
+
+The same thing happens with other components that depend on the id to work, such as:
+* Modals (About Modal and Wizard pages)
+* Charts
+* Date-picker
+* Field Level Help
+* Time Picker
