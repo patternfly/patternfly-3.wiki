@@ -1,4 +1,4 @@
-This wiki page will detail changes required to migrate your Angular-PatternFly changes from from PatternFly 3 to PatternFly 4.
+This wiki page will detail changes required to migrate your PatternFly applications from PatternFly 3 to PatternFly 4.
 
 # Dependency management
 ## npm
