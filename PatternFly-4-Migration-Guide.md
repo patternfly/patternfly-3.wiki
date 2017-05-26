@@ -1,13 +1,2 @@
-This wiki page will detail changes required to migrate your PatternFly applications from PatternFly 3 to PatternFly 4.
-
-# Dependency management
-## npm
-Upgrade your PatternFly dependency using the npm command: 
-```
-$ npm install --save patternfly@next
-```
-## bower
-Upgrade your PatternFly dependency using the bower command:
-```
-bower install --save patternfly#4.0.0-rc.1
-```
+There is no PatternFly 4 release at the moment, you are most likely looking for the Angular-PatternFly 4 migration guide available at:
+https://github.com/patternfly/angular-patternfly/wiki/Angular-PatternFly-4-Migration-Guide
